@@ -717,6 +717,8 @@ these steps:
 
 1. Let |global| be |environment|'s [=environment settings object/global object=].
 1. Verify that |environment| [=is allowed to show a file picker=].
+1. Let |navigable| be |global|'s [=Window/navigable=].
+1. If |navigable| is null, return [=a promise rejected with=] an "{{AbortError}}" {{DOMException}}.
 
 1. Let |p| be [=a new promise=].
 1. Run the following steps [=in parallel=]:
@@ -725,7 +727,7 @@ these steps:
 
   1. Let |filePickerOptions| be a [=WebDriver BiDi file picker options=] with [=WebDriver BiDi file picker options/type=] set to "`open-file`" and [=WebDriver BiDi file picker options/multiple=] set to |options|["{{OpenFilePickerOptions/multiple}}"].
 
-  1. Let |fileDialogBehavior| be the result of [=WebDriver BiDi file dialog opened=] with |global|'s [=Window/navigable=], null, and |filePickerOptions|.
+  1. Let |fileDialogBehavior| be the result of [=WebDriver BiDi file dialog opened=] with |navigable|, null, and |filePickerOptions|.
 
   1. Let |entries| be an empty [=/list=].
 
@@ -813,6 +815,8 @@ these steps:
 
 1. Let |global| be |environment|'s [=environment settings object/global object=].
 1. Verify that |environment| [=is allowed to show a file picker=].
+1. Let |navigable| be |global|'s [=Window/navigable=].
+1. If |navigable| is null, return [=a promise rejected with=] an "{{AbortError}}" {{DOMException}}.
 
 1. Let |p| be [=a new promise=].
 1. Run the following steps [=in parallel=]:
@@ -821,7 +825,7 @@ these steps:
 
   1. Let |filePickerOptions| be a [=WebDriver BiDi file picker options=] with [=WebDriver BiDi file picker options/type=] set to "`save-file`" and [=WebDriver BiDi file picker options/multiple=] set to false.
 
-  1. Let |fileDialogBehavior| be the result of [=WebDriver BiDi file dialog opened=] with |global|'s [=Window/navigable=], null, and |filePickerOptions|.
+  1. Let |fileDialogBehavior| be the result of [=WebDriver BiDi file dialog opened=] with |navigable|, null, and |filePickerOptions|.
 
   1. Let |entry| be null.
 
@@ -916,6 +920,8 @@ these steps:
 
 1. Let |global| be |environment|'s [=environment settings object/global object=].
 1. Verify that |environment| [=is allowed to show a file picker=].
+1. Let |navigable| be |global|'s [=Window/navigable=].
+1. If |navigable| is null, return [=a promise rejected with=] an "{{AbortError}}" {{DOMException}}.
 
 1. Let |p| be [=a new promise=].
 1. Run the following steps [=in parallel=]:
@@ -924,7 +930,7 @@ these steps:
 
   1. Let |filePickerOptions| be a [=WebDriver BiDi file picker options=] with [=WebDriver BiDi file picker options/type=] set to "`directory`" and [=WebDriver BiDi file picker options/multiple=] set to false.
 
-  1. Let |fileDialogBehavior| be the result of [=WebDriver BiDi file dialog opened=] with |global|'s [=Window/navigable=], null, and |filePickerOptions|.
+  1. Let |fileDialogBehavior| be the result of [=WebDriver BiDi file dialog opened=] with |navigable|, null, and |filePickerOptions|.
 
   1. Let |entry| be null.
 
