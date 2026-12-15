@@ -371,11 +371,9 @@ the [=permission state=] for a descriptor with {{FileSystemPermissionDescriptor/
 and {{FileSystemPermissionDescriptor/mode}} set to "{{FileSystemPermissionMode/readwrite}}"
 should be "{{PermissionState/granted}}".
 
-Similarly, when a selection for one of the [=local file system handle factories=] is accepted via
-[=WebDriver BiDi file dialog opened=] (i.e., the returned [=file dialog behavior struct=]'s
-[=file dialog behavior struct/accepted=] is true), the user agent should treat the selection
-the same as if the user had picked the files or directory, without displaying an additional
-confirmation prompt.
+For the purposes of this section, when [=WebDriver BiDi file dialog opened=] returns a
+[=file dialog behavior struct=] with [=file dialog behavior struct/accepted=] set to true,
+the selection is equivalent to a user selection in a prompt.
 
 <div algorithm>
 To verify that an |environment| <dfn>is allowed to show a file picker</dfn>, run these steps:
