@@ -371,15 +371,11 @@ the [=permission state=] for a descriptor with {{FileSystemPermissionDescriptor/
 and {{FileSystemPermissionDescriptor/mode}} set to "{{FileSystemPermissionMode/readwrite}}"
 should be "{{PermissionState/granted}}".
 
-Similarly, when a prompt from one of the [=local file system handle factories=] is accepted via
+Similarly, when a selection for one of the [=local file system handle factories=] is accepted via
 [=WebDriver BiDi file dialog opened=] (i.e., the returned [=file dialog behavior struct=]'s
 [=file dialog behavior struct/accepted=] is true), the user agent should treat the selection
-as granting the requested permission — "{{PermissionState/granted}}" for
-"{{FileSystemPermissionMode/read}}", and also "{{FileSystemPermissionMode/readwrite}}" for
-{{showSaveFilePicker()}} or {{showDirectoryPicker()}} with {{DirectoryPickerOptions/mode}} set to
-"{{FileSystemPermissionMode/readwrite}}" — without displaying an additional confirmation prompt,
-unless the [=permission state=] is already "{{PermissionState/denied}}" or access is blocked by
-user agent policy.
+the same as if the user had picked the files or directory, without displaying an additional
+confirmation prompt.
 
 <div algorithm>
 To verify that an |environment| <dfn>is allowed to show a file picker</dfn>, run these steps:
@@ -990,7 +986,7 @@ these steps:
 
     1. [=Request permission to use=] |desc|.
 
-  1. Otherwise, unless the [=permission state=] is already "{{PermissionState/denied}}"
+  1. Otherwise, unless |desc|'s [=permission state=] is already "{{PermissionState/denied}}"
      or access is blocked by user agent policy, treat |desc| (as well as
      "{{FileSystemPermissionMode/read}}" access for |result| when
      |options|["{{DirectoryPickerOptions/mode}}"] is "{{FileSystemPermissionMode/readwrite}}")
