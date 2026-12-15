@@ -452,9 +452,12 @@ const options = {
 To <dfn>process accept types</dfn>, given {{FilePickerOptions}} |options|,
 run these steps:
 
-1. Let |accepts options| be a empty [=/list=] of [=tuples=]
+1. Let |accepts options| be an empty [=/list=] of [=tuples=]
    consisting of a description and a filter.
-1. [=list/For each=] |type| of |options|["{{FilePickerOptions/types}}"]:
+1. Let |types| be an empty [=/list=].
+1. If |options|["{{FilePickerOptions/types}}"] [=map/exists=], set |types| to
+   |options|["{{FilePickerOptions/types}}"].
+1. [=list/For each=] |type| of |types|:
   1. [=map/For each=] |typeString| → |suffixes| of
      |type|["{{FilePickerAcceptType/accept}}"]:
     1. Let |parsedType| be the result of [=parse a MIME type=] with |typeString|.
@@ -466,14 +469,14 @@ run these steps:
     1. Otherwise, [=list/for each=] |suffix| of |suffixes|:
       1. [=Validate a suffix=] given |suffix|.
 
-  1. Let |filter| be these steps, given a |filename| (a [=string=]) and a |type| (a [=MIME type=]):
+  1. Let |filter| be these steps, given a |filename| (a [=string=]) and a |mimeType| (a [=MIME type=]):
     1. [=map/For each=] |typeString| → |suffixes| of
        |type|["{{FilePickerAcceptType/accept}}"]:
-    1. Let |parsedType| be the result of [=parse a MIME type=] with |typeString|.
+      1. Let |parsedType| be the result of [=parse a MIME type=] with |typeString|.
       1. If |parsedType|'s [=MIME type/subtype=] is "*":
         1. If |parsedType|'s [=MIME type/type=] is "*", return `true`.
-        1. If |parsedType|'s [=MIME type/type=] is |type|'s [=MIME type/type=], return `true`.
-      1. |parsedType|'s [=MIME type/essence=] is |type|'s [=MIME type/essence=], return `true`.
+        1. If |parsedType|'s [=MIME type/type=] is |mimeType|'s [=MIME type/type=], return `true`.
+      1. If |parsedType|'s [=MIME type/essence=] is |mimeType|'s [=MIME type/essence=], return `true`.
       1. If |suffixes| is a string, set |suffixes| to « |suffixes| ».
       1. [=list/For each=] |suffix| of |suffixes|:
         1. If |filename| ends with |suffix|, return `true`.
@@ -485,13 +488,12 @@ run these steps:
 
   1. [=list/Append=] (|description|, |filter|) to |accepts options|.
 
-1. If either |accepts options| is [=list/empty=],
-  or |options|["{{FilePickerOptions/excludeAcceptAllOption}}"] is `false`:
+1. If |options|["{{FilePickerOptions/excludeAcceptAllOption}}"] is `false`:
   1. Let |description| be a user understandable string describing "all files".
-    1. Let |filter| be an algorithm that returns `true`.
-    1. [=list/Append=] (|description|, |filter|) to |accepts options|.
+  1. Let |filter| be an algorithm that returns `true`.
+  1. [=list/Append=] (|description|, |filter|) to |accepts options|.
 
-1. If |accepts options| is empty, then [=throw=] a {{TypeError}}.
+1. If |accepts options| is [=list/empty=], then [=throw=] a {{TypeError}}.
 
 1. Return |accepts options|.
 
