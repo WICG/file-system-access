@@ -311,7 +311,7 @@ dictionary FilePickerAcceptType {
 };
 
 dictionary FilePickerOptions {
-    sequence<FilePickerAcceptType> types;
+    sequence<FilePickerAcceptType> types = [];
     boolean excludeAcceptAllOption = false;
     DOMString id;
     StartInDirectory startIn;
@@ -458,10 +458,7 @@ run these steps:
 
 1. Let |accepts options| be an empty [=/list=] of [=tuples=]
    consisting of a description and a filter.
-1. Let |types| be an empty [=/list=].
-1. If |options|["{{FilePickerOptions/types}}"] [=map/exists=], set |types| to
-   |options|["{{FilePickerOptions/types}}"].
-1. [=list/For each=] |type| of |types|:
+1. [=list/For each=] |type| of |options|["{{FilePickerOptions/types}}"]:
   1. [=map/For each=] |typeString| → |suffixes| of
      |type|["{{FilePickerAcceptType/accept}}"]:
     1. Let |parsedType| be the result of [=parse a MIME type=] with |typeString|.
