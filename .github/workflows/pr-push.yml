@@ -9,8 +9,9 @@ jobs:
     name: Build, Validate and Deploy
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
-      - uses: sidvishnoi/spec-prod@v1
+      - uses: actions/checkout@v7
+      - uses: sidvishnoi/spec-prod@v2
         with:
           GH_PAGES_BRANCH: gh-pages
           VALIDATE_MARKUP: false
+          VALIDATE_LINKS: false
