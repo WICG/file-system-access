@@ -1036,15 +1036,17 @@ The <dfn method for=DataTransferItem>getAsFileSystemHandle()</dfn> method steps 
 
   1. Let |entry| be the [=/file system entry=] representing the dragged file or directory.
 
+  1. Let |handle| be null.
+
   1. If |entry| is a [=file entry=]:
 
-    1. Let |handle| be a {{FileSystemFileHandle}} associated with |entry|.
+    1. Set |handle| to a {{FileSystemFileHandle}} associated with |entry|.
 
   1. Else if |entry| is a [=directory entry=]:
 
-    1. Let |handle| be a {{FileSystemDirectoryHandle}} associated with |entry|.
+    1. Set |handle| to a {{FileSystemDirectoryHandle}} associated with |entry|.
 
-  1. [=/Resolve=] |p| with |entry|.
+  1. [=/Resolve=] |p| with |handle|.
 
 1. Return |p|.
 
