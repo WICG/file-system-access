@@ -1044,7 +1044,7 @@ The <dfn method for=DataTransferItem>getAsFileSystemHandle()</dfn> method steps 
 
     1. Let |handle| be a {{FileSystemDirectoryHandle}} associated with |entry|.
 
-  1. [=/Resolve=] |p| with |entry|.
+  1. [=/Resolve=] |p| with |handle|.
 
 1. Return |p|.
 
