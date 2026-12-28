@@ -554,11 +554,11 @@ For example, given a {{FileSystemDirectoryHandle}} <var>project_dir</var>, the f
 a file picker that starts out in that directory:
 
 <pre class=example id="filepickeroptions-starting-directory-example2" highlight=js>
-// The picker will open to the directory of |project_dir| regardless of whether
+// The picker will open to the directory of project_dir regardless of whether
 // 'foo' has a valid mapping.
 const options = {
   <l>{{FilePickerOptions/id}}</l>: 'foo',
-  <l>{{FilePickerOptions/startIn}}</l>: |project_dir|,
+  <l>{{FilePickerOptions/startIn}}</l>: project_dir,
 };
 </pre>
 
@@ -579,7 +579,7 @@ via the {{WellKnownDirectory}} is used.
 <pre class=example id="filepickeroptions-starting-directory-example3" highlight=js>
 // First time specifying the ID 'foo'. It is not mapped to a directory.
 // The file picker will fall back to opening to the Downloads directory. TODO: link this.
-const options = {
+const firstOptions = {
   <l>{{FilePickerOptions/id}}</l>: 'foo',  // Unmapped.
   <l>{{FilePickerOptions/startIn}}</l>: "<l>{{WellKnownDirectory/downloads}}</l>",  // Start here.
 };
@@ -588,7 +588,7 @@ const options = {
 
 // The ID 'foo' might or might not be mapped. For example, the mapping for this ID
 // might have been evicted.
-const options = {
+const laterOptions = {
   <l>{{FilePickerOptions/id}}</l>: 'foo',  // Maybe mapped. If so, start here.
   <l>{{FilePickerOptions/startIn}}</l>: "<l>{{WellKnownDirectory/downloads}}</l>",  // Otherwise, start here.
 };
