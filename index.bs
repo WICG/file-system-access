@@ -90,12 +90,11 @@ which websites can get access to without having to first prompt the user for acc
 ## Concepts ## {#concepts}
 
 A <dfn>valid suffix code point</dfn> is a [=code point=] that is [=ASCII alphanumeric=],
-U+002B (+), or U+002E (.).
+U+002B (+), U+002E (.), or U+005F (_).
 
-Note: These code points were chosen to support most pre-existing file formats. The vast
-majority of file extensions are purely alphanumeric, but compound extensions (such as
-`.tar.gz`) and extensions such as `.c++` for C++ source code are also fairly common,
-hence the inclusion of + and . as allowed code points.
+Note: Most file extensions are purely alphanumeric. Other supported extensions include
+`.c++` for C++ source code, compound extensions such as `.tar.gz`, and versioned
+extensions such as `.zap21_1` for TIA Portal project archives.
 
 ## Permissions ## {#permissions}
 
