@@ -759,7 +759,7 @@ these steps:
 
     1. Set |entries| to a [=/list=] of [=file entries=] representing the files at the paths in |fileDialogBehavior|'s [=file dialog behavior struct/paths=].
 
-  1. Let |result| be a empty [=/list=].
+  1. Let |result| be an empty [=/list=].
 
   1. [=list/For each=] |entry| of |entries|:
     1. If |entry| is deemed [=too sensitive or dangerous=] to be exposed to this website by the user agent:
