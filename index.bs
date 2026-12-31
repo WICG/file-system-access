@@ -537,7 +537,7 @@ or directory was picked from, and new pickers will start out in that directory. 
 (user agents will only remember directories for a limited number of IDs).
 
 <pre class=example id="filepickeroptions-starting-directory-example1" highlight=js>
-// If a mapping exists from this ID to a previousy picked directory, start in
+// If a mapping exists from this ID to a previously picked directory, start in
 // this directory. Otherwise, a mapping will be created from this ID to the
 // directory of the resulting file picker invocation.
 const options = {
