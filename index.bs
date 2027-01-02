@@ -1171,7 +1171,7 @@ files. This has a couple of important security considerations:
 
 ## Malware ## {#security-malware}
 
-This API could be used by websites to try to store and/or execute malware on the users system.
+This API could be used by websites to try to store and/or execute malware on the user’s system.
 To mitigate this risk, this API does not provide any way to mark files as executable (on the other
 hand files that are already executable likely remain that way, even after the files are modified
 through this API). Furthermore user agents are encouraged to apply things like Mark-of-the-Web to
@@ -1188,12 +1188,12 @@ blocking access to certain sensitive directories helps limit the damage such an 
 Additionally user agents can grant write access to files at whatever granularity they deem
 appropriate.
 
-## Filling up a users disk ## {#filling-up-disk}
+## Filling up a user’s disk ## {#filling-up-disk}
 
 Other than files in a [=/bucket file system=], files written by this API are not subject
-to [=storage quota=]. As such websites can fill up a users disk without being limited by
-quota, which could leave a users device in a bad state (do note that even with storage that is
-subject to [=storage quota=] it is still possible to fill up, or come close to filling up, a users
+to [=storage quota=]. As such websites can fill up a user’s disk without being limited by
+quota, which could leave a user’s device in a bad state (do note that even with storage that is
+subject to [=storage quota=] it is still possible to fill up, or come close to filling up, a user’s
 disk, since [=storage quota=] in general is not dependent on the amount of available disk
 space).
 
